@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DomainController;
 use App\Http\Controllers\ConceptController;
+use App\Http\Controllers\GeneratedQuestionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,6 +20,9 @@ Route::get('domains/{domain}/concepts/archived', [ConceptController::class, 'arc
 Route::patch('domains/{domain}/concepts/{concept}/restore', [ConceptController::class, 'restore'])->name('domains.concepts.restore');
 Route::patch('domains/{domain}/concepts/{concept}/status', [ConceptController::class, 'updateStatus'])->name('domains.concepts.status');
 Route::resource('domains.concepts', ConceptController::class)->middleware(['auth', 'verified']);
+
+Route::post('domains/{domain}/concepts/{concept}/questions/generate', [GeneratedQuestionController::class, 'generate'])->name('questions.generate');
+Route::delete('questions/{generation}', [GeneratedQuestionController::class, 'destroy'])->name('questions.destroy');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
